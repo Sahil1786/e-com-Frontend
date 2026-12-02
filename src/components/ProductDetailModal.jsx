@@ -29,7 +29,7 @@ export default function ProductDetailModal({ product, onClose, onAdd, onBuy }) {
         aria-modal="true"
         aria-labelledby="product-detail-title"
       >
-        <button type="button" className="modal-close" onClick={onClose} aria-label="Close product details"><X size={19} /></button>
+        <button type="button" className="absolute  sm:left-[40px] sm:top-[40px] mt-[2px] ml-[10px] mb-[40px]" onClick={onClose} aria-label="Close product details"><X size={19} /></button>
         <div className="product-detail-gallery">
           <div className="product-detail-main">
             {currentImage ? isVideo ? (
