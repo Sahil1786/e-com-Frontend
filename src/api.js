@@ -54,12 +54,27 @@
 //   link.remove();
 //   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 // }
+// const DEFAULT_API_BASE_URL = import.meta.env.DEV
+//   ? "/v1"
+//   : "https://e-com-rvs2.onrender.com/v1";
+
+// const API_BASE_URL = (
+//   import.meta.env.VITE_API_BASE_URL?.trim() || DEFAULT_API_BASE_URL
+// ).replace(/\/+$/, "");
+
 const DEFAULT_API_BASE_URL = import.meta.env.DEV
   ? "/v1"
   : "https://e-com-rvs2.onrender.com/v1";
 
+const rawEnvUrl = import.meta.env.VITE_API_BASE_URL?.trim() || "";
+const isValidRemoteUrl = /^https?:\/\/[^\s[\]()]+$/i.test(rawEnvUrl);
+
 const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL?.trim() || DEFAULT_API_BASE_URL
+  import.meta.env.DEV
+    ? rawEnvUrl || DEFAULT_API_BASE_URL
+    : isValidRemoteUrl
+      ? rawEnvUrl
+      : DEFAULT_API_BASE_URL
 ).replace(/\/+$/, "");
 
 async function request(url, options = {}) {
